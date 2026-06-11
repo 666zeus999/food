@@ -1,0 +1,12 @@
+# Local dev / editor / OS
+.claude/
+.DS_Store
+*.log
+node_modules/
+
+# Research artifacts (not part of the site)
+_analysis/
+
+# Secrets — never commit
+*.token
+.env

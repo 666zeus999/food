@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Смакуй — AI складе персональний план харчування на тиждень за 30 секунд. Просто свайпай страви, які тобі подобаються."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Смакуй — AI-план харчування за 30 секунд</title>
+    <script type="module" crossorigin src="/assets/index-Dm21y2UL.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CH6B1GCl.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      /* Wire the landing CTAs to the Смакуй app (added on top of the original build). */
+      (function () {
+        var done = false;
+        function wire() {
+          var links = document.querySelectorAll('a[href="#start"]');
+          if (!links.length) return;
+          links.forEach(function (a) {
+            var txt = (a.textContent || "").toLowerCase();
+            a.setAttribute("href", txt.indexOf("кухар") > -1 ? "app/#cooks" : "app/");
+          });
+          done = true;
+        }
+        var obs = new MutationObserver(function () { wire(); if (done) obs.disconnect(); });
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+        document.addEventListener("DOMContentLoaded", wire);
+        [200, 600, 1200, 2500].forEach(function (ms) {
+          setTimeout(function () { wire(); if (done) obs.disconnect(); }, ms);
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Смакуй — AI складе персональний план харчування на тиждень за 30 секунд. Свайпай страви, які тобі подобаються." />
+    <title>Смакуй — склади свій план за 30 секунд</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind (Play CDN) configured with the landing's design tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              coral: "#ff6a45",
+              cream: "#fbf8f1",
+              forest: "#0e5e33",
+              ink: "#15241b",
+              leaf: "#1c8c4c",
+              muted: "#5c6b61",
+            },
+            fontFamily: {
+              display: ["Unbounded", "sans-serif"],
+              sans: ["Manrope", "sans-serif"],
+            },
+            boxShadow: {
+              card: "0 30px 60px -25px rgba(21, 36, 27, .35)",
+              soft: "0 20px 50px -20px rgba(14, 94, 51, .25)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html { scroll-behavior: smooth; }
+      html, body, #app { background: #fbf8f1; }
+      body {
+        font-family: Manrope, sans-serif;
+        color: #15241b;
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-display { font-family: Unbounded, sans-serif; }
+
+      /* soft brand grain — same as the landing */
+      .grain {
+        background-image:
+          radial-gradient(circle at 20% 20%, rgba(28, 140, 76, .06) 0, transparent 45%),
+          radial-gradient(circle at 85% 15%, rgba(255, 106, 69, .06) 0, transparent 40%),
+          radial-gradient(circle at 70% 90%, rgba(14, 94, 51, .05) 0, transparent 45%);
+      }
+      .text-gradient {
+        background: linear-gradient(110deg, #0e5e33, #1c8c4c 45%, #ff6a45 110%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* screen enter animation */
+      @keyframes screenEnter {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .screen-enter { animation: screenEnter .35s cubic-bezier(.2, .7, .3, 1); }
+
+      .swipe-card { cursor: grab; }
+      .swipe-card:active { cursor: grabbing; }
+
+      /* range sliders */
+      input[type="range"] { accent-color: #1c8c4c; }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        height: 22px; width: 22px; border-radius: 9999px;
+        background: #1c8c4c; border: 3px solid #fff;
+        box-shadow: 0 2px 8px rgba(21, 36, 27, .25); cursor: pointer;
+      }
+      input[type="range"]::-moz-range-thumb {
+        height: 18px; width: 18px; border-radius: 9999px;
+        background: #1c8c4c; border: 3px solid #fff; cursor: pointer;
+      }
+    </style>
+  </head>
+  <body class="grain min-h-screen">
+    <div id="app"></div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
